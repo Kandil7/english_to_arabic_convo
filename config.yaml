@@ -1,0 +1,60 @@
+# Configuration for English to Arabic Conversational AI
+
+# Model Configuration
+models:
+  whisper:
+    model_name: "base"  # Options: tiny, base, small, medium, large, large-v2
+    device: "auto"  # Options: auto, cuda, cpu
+    language: "en"
+
+  translation:
+    model_name: "Helsinki-NLP/opus-mt-en-ar"
+    device: "auto"
+    max_length: 512
+
+  conversation:
+    model_name: "aubmindlab/aragpt2"
+    device: "auto"
+    max_length: 50
+    num_return_sequences: 1
+    no_repeat_ngram_size: 2
+    top_k: 50
+    top_p: 0.95
+    temperature: 0.7
+    do_sample: true
+
+# Audio Processing Configuration
+audio:
+  sample_rate: 16000
+  channels: 1
+  max_duration_seconds: 300  # 5 minutes max
+  max_file_size_mb: 50
+  supported_formats:
+    - wav
+    - mp3
+    - flac
+    - m4a
+    - ogg
+
+# Application Configuration
+app:
+  title: "English to Arabic Conversational AI"
+  description: "Transcribe English audio, translate to Arabic, and generate conversational responses"
+  theme: "default"
+  share: false
+  debug: true
+  server_port: 7860
+  server_name: "0.0.0.0"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+  console: true
+
+# Cache Configuration
+cache:
+  enabled: true
+  directory: ".cache"
+  model_cache: true
